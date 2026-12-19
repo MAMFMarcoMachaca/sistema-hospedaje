@@ -738,3 +738,27 @@ Pruebas automatizadas
 ```
 
 **Estado de la auditoría del 26/09/2026:** COMPLETADA.
+---
+
+## Retest de API - 19/12/2026
+
+- Rama: feature/get-habitaciones
+- Commit de referencia: 37a0e35
+- Compilacion: exitosa (8.1 segundos).
+- Pruebas funcionales: 7/7 aprobadas.
+- Pruebas fallidas: 0.
+- GET Habitaciones: HTTP 200 con 3 registros.
+- Entorno: Windows, .NET 10, Kestrel.
+
+### Pendientes tecnicos
+
+- [ ] Actualizar README.
+- [ ] Revisar archivos Cliente.cs y Dtos sin rastrear.
+- [ ] Integrar GET Habitaciones con main.
+- [ ] Implementar GET por ID.
+- [ ] Implementar filtro por estado.
+- [ ] Incorporar SQL Server y Entity Framework Core.
+- [ ] Implementar pruebas automatizadas.
+- [ ] Revisar configuracion HTTPS.
+- [ ] Retirar elementos WeatherForecast innecesarios.
+
