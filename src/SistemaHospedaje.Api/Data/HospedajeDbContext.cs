@@ -13,6 +13,7 @@ public class HospedajeDbContext : DbContext
 
     public DbSet<Habitacion> Habitaciones => Set<Habitacion>();
     public DbSet<Cliente> Clientes => Set<Cliente>();
+    public DbSet<Estadia> Estadias => Set<Estadia>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -57,6 +58,40 @@ public class HospedajeDbContext : DbContext
 
             entity.Property(c => c.FechaRegistro)
                 .HasColumnType("datetime");
+        });
+
+        modelBuilder.Entity<Estadia>(entity =>
+        {
+            entity.ToTable("Estadias", "dbo");
+            entity.HasKey(e => e.EstadiaId);
+
+            entity.Property(e => e.FechaIngreso)
+                .HasColumnType("datetime2(0)");
+
+            entity.Property(e => e.FechaSalida)
+                .HasColumnType("datetime2(0)");
+
+            entity.Property(e => e.PrecioNoche)
+                .HasPrecision(10, 2);
+
+            entity.Property(e => e.Estado)
+                .HasMaxLength(20)
+                .IsRequired();
+
+            entity.HasOne<Cliente>()
+                .WithMany()
+                .HasForeignKey(e => e.ClienteId)
+                .OnDelete(DeleteBehavior.NoAction);
+
+            entity.HasOne<Habitacion>()
+                .WithMany()
+                .HasForeignKey(e => e.HabitacionId)
+                .OnDelete(DeleteBehavior.NoAction);
+
+            entity.HasIndex(e => e.HabitacionId)
+                .HasDatabaseName("UX_Estadias_Habitacion_Activa")
+                .IsUnique()
+                .HasFilter("[Estado] = N'Activa'");
         });
     }
 }
